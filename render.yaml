@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: amigo-bedrijfs-os-demo
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: AMIGO_DATA_DIR
+        value: /tmp/amigo-data
+      - key: AMIGO_SECURE_COOKIE
+        value: "1"
+      - key: AMIGO_SETUP_TOKEN
+        sync: false
